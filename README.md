@@ -8,7 +8,8 @@ This repository is the **React + TypeScript UI** with the **Playwright end-to-en
 |---|---|
 | UI repository | [github.com/AvaneshJ/wms-ui](https://github.com/AvaneshJ/wms-ui) |
 | API repository | [github.com/AvaneshJ/wms-django](https://github.com/AvaneshJ/wms-django) ([setup README](https://github.com/AvaneshJ/wms-django#readme)) |
-| Hosted UI / sign-in | `TODO: add URL after deployment` |
+| Hosted UI | https://warehouse-mgmt-xi.vercel.app |
+| Browser sign-in | https://warehouse-mgmt-xi.vercel.app/login |
 | Hosted API | https://warehouse-mgmt-dbwg.onrender.com |
 | Design notes | [DESIGN.md](DESIGN.md) |
 | AI usage | [AI_USAGE.md](AI_USAGE.md) |
