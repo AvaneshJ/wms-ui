@@ -1,6 +1,6 @@
 # Design
 
-How I interpreted the brief, how the system is put together, and the decisions behind it. File references point at the two repositories: `wms-api/…` (Django) and `wms-ui/…` (this repo).
+How I interpreted the brief, how the system is put together, and the decisions behind it. File references point at the two folders of the repository: `wms-api/…` (Django) and `wms-ui/…` (React).
 
 ## 1. Interpretation
 

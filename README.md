@@ -2,12 +2,12 @@
 
 A small warehouse management application for a 5×5 shuttle warehouse: 24 single-pallet storage bays (A2–E5) and one transfer point (A1). Users sign in with one of three roles. Technicians load and unload pallets, auditors inspect stock and a 7-day occupancy history, and admins can do everything plus manage user accounts.
 
-This repository is the **React + TypeScript UI** with the **Playwright end-to-end suite**. The API is a separate Django REST Framework repository.
+This folder (`wms-ui/`) is the **React + TypeScript UI** with the **Playwright end-to-end suite**. The Django REST Framework API is in [`wms-api/`](../wms-api) in the same repository.
 
 | | |
 |---|---|
-| UI repository | `TODO: add GitHub URL` |
-| API repository | `TODO: add GitHub URL` ([setup README](TODO-api-repo-url#readme)) |
+| Repository | [github.com/AvaneshJ/Warehouse-mgmt](https://github.com/AvaneshJ/Warehouse-mgmt) (UI in `wms-ui/`, API in `wms-api/`) |
+| API setup | [wms-api/README.md](../wms-api/README.md) |
 | Hosted UI / sign-in | `TODO: add URL after deployment` |
 | Hosted API | `TODO: add URL after deployment` |
 | Design notes | [DESIGN.md](DESIGN.md) |
@@ -33,7 +33,7 @@ Demo usernames: `demo_admin`, `demo_auditor`, `demo_technician`. Hosted password
 
 ## Run locally
 
-Start the API first. In the API repository:
+Start the API first. In `wms-api/`:
 
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
@@ -44,7 +44,7 @@ python manage.py seed_demo
 python manage.py runserver 127.0.0.1:8000 --noreload
 ```
 
-Then in this repository:
+Then in `wms-ui/`:
 
 ```bash
 npm install
@@ -53,7 +53,7 @@ VITE_API_BASE_URL=http://127.0.0.1:8000 npm start      # honours HOST and PORT (
 
 Open http://127.0.0.1:5173 and sign in with a demo account.
 
-Instead of exporting variables, you can copy `.env.example` to `.env` in either repository. Both files are git-ignored.
+Instead of exporting variables, you can copy `.env.example` to `.env` in either folder. Both files are git-ignored.
 
 ## Environment variables (UI)
 
@@ -96,7 +96,7 @@ npm test
 **Recorded results (28 Nov 2026, local, Windows 10, Node 24.16, Chromium from Playwright 1.65, API on SQLite):**
 
 - Playwright: **20 passed, 0 failed, 0 skipped**, in about 1.1 minutes. Run twice in a row on the same database with the same result.
-- API (`python manage.py test` in the API repository): **43 tests, OK**.
+- API (`python manage.py test` in `wms-api/`): **43 tests, OK**.
 
 These results show the covered paths work. They do not prove every feature works.
 
