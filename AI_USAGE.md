@@ -51,10 +51,11 @@ These came up during verification; each was fixed and re-tested:
 8. **Seed occupancy too high** (19 of 24 bays occupied, leaving little room to test loading). The seed now keeps occupancy roughly between 9 and 16.
 9. **Sign-in illustration:** the first version's truck was a plain cube on top of a floor label, and the bottom text was clipped at 1366×768. Both fixed after screenshot review.
 10. **Brittle test selectors** in my own tests: Mantine adds an asterisk to required labels, and the segmented control hides its radio inputs. The tests now find these the way a user would.
+11. **`.env` values with quotes.** `neon env pull` writes `DATABASE_URL="…"`; the API's small `.env` loader kept the quotes, giving an invalid URL. The loader now strips matching quotes.
 
 ## Remaining uncertainty
 
-- **Hosted deployment is not done yet**, so Postgres behaviour, CORS between the real domains, and free-tier cold starts are untested.
+- Hosted deployment (Vercel UI, Render API, Neon Postgres) was checked with a read-only Playwright subset (11 passed), plus API checks for HTTPS redirect, CORS and sign-in for all three roles. The write-path tests ran against the same Neon database from a local API, not through the hosted UI.
 - Concurrency safety relies on the database constraints and the shuttle row lock. Two requests racing for the same bay are handled by the constraint path, but I have not load-tested real simultaneous requests.
 - The 3D view has only been checked in Chromium (desktop app and Playwright), not on real phones or Safari.
 - Accessibility: plan-grid labels, the text state on cells and the chart table were checked; no full screen-reader or automated a11y audit has been done.

@@ -7,7 +7,7 @@ This repository is the **React + TypeScript UI** with the **Playwright end-to-en
 | | |
 |---|---|
 | UI repository | [github.com/AvaneshJ/wms-ui](https://github.com/AvaneshJ/wms-ui) |
-| API repository | [github.com/AvaneshJ/wms-django](https://github.com/AvaneshJ/wms-django) ([setup README](https://github.com/AvaneshJ/wms-django#readme)) |
+| API repository | [github.com/AvaneshJ/wms-django](https://github.com/AvaneshJ/wms-django) ([setup README at the submitted commit](https://github.com/AvaneshJ/wms-django/blob/01f004e2762c79fe6b68f431066d063a3dcf03ca/README.md)) |
 | Hosted UI | https://warehouse-mgmt-xi.vercel.app |
 | Browser sign-in | https://warehouse-mgmt-xi.vercel.app/login |
 | Hosted API | https://warehouse-mgmt-dbwg.onrender.com |
@@ -99,11 +99,16 @@ npm test
 - Playwright: **20 passed, 0 failed, 0 skipped**, in about 1.1 minutes. Run twice in a row on the same database with the same result.
 - API (`python manage.py test` in the API repository): **43 tests, OK**.
 
+**Hosted (28 Nov 2026, run from India against the Vercel UI and the Render API on Neon Postgres):**
+
+- Read-only subset (`auth-and-map`, `map-views`, dashboard figures, API role refusals): **11 passed, 0 failed**. Tests that write data were not run against the hosted demo, to keep its data clean.
+- Full suite from a local API connected to the hosted Neon database (about 290 ms per query from India to `us-east-2`): 18 passed; the two longest tests exceeded the 30 s timeout and passed when re-run with a 120 s timeout. On Render the API runs in the same region as the database, so this latency does not apply there.
+
 These results show the covered paths work. They do not prove every feature works.
 
 ## Known limitations
 
-- Hosted deployment is **not done yet**; this section will list its limitations (free-tier cold starts) once it is.
+- Hosted on free tiers (Vercel, Render, Neon). The Render service sleeps after 15 idle minutes, so the first request after that takes about 30–60 s; the Neon database also suspends when idle and resumes within a second or two.
 - One API token per user (DRF `TokenAuthentication`): signing out on one device signs that user out on all devices.
 - The failed-sign-in lockout counter is kept in process memory: it resets on restart and is not shared between server processes.
 - Day boundaries in the history use the API's `WAREHOUSE_TIME_ZONE` (default UTC); times on screen use the browser's time zone.
