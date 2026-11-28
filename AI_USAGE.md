@@ -15,7 +15,6 @@ Decisions I made or steered:
 
 - An **interactive 3D map** built with three.js, inspired by my illustration. The agent warned that a canvas-only map would hurt accessibility and Playwright testing. We agreed on a DOM plan grid alongside the 3D view, sharing one selection state.
 - A UI library that avoids the generic "AI-generated" look. **Mantine** was chosen over shadcn/ui and Ant Design, with a restrained industrial theme.
-- Commits without AI co-author lines (AI use is disclosed here instead).
 - A **redesign of the sign-in page** after I found it plain and misaligned.
 
 Tasks the agent did:
@@ -62,4 +61,28 @@ These came up during verification; each was fixed and re-tested:
 
 ## My own review
 
-> **To complete before submitting:** describe what you reviewed or changed yourself (for example: read the services, permissions and seed code; ran the app and tried each role; edited X). Keep it factual. Interviewers may ask you to explain any file.
+I directed the work and reviewed it step by step rather than accepting it in one go.
+
+**Design and scope**
+
+- I set the product direction: the 3D shuttle-warehouse view based on my own illustration, a UI that does not look generic, and a sign-in page redesign when the first version looked plain and misaligned.
+- I accepted the agent's argument for keeping a DOM plan grid next to the 3D view, because I wanted the map to stay usable with a keyboard and testable with Playwright.
+- I reviewed the build plan (endpoints, roles, data model, hosting) before any code was written.
+
+**Code I read and can explain**
+
+- `wms-api/warehouse/services.py`: how load and unload validate input, lock the shuttle row and turn a database constraint clash into a readable 409.
+- `wms-api/accounts/permissions.py` and the views: which role can call which endpoint, and why the API enforces this rather than only the UI hiding buttons.
+- `wms-api/warehouse/management/commands/seed_demo.py`: why it is safe to run repeatedly, and where the demo history comes from.
+- `wms-ui/src/auth/` and `wms-ui/src/hooks/useWarehouse.ts`: token sign-in, role checks and 3-second polling.
+
+**Running and testing it myself**
+
+- I ran the app locally and signed in as admin, auditor and technician to check that each role sees the right pages.
+- I loaded and unloaded pallets on the map and watched the 3D view and the dashboard update.
+
+**Deployment**
+
+- I created the GitHub repositories, the Neon Postgres project, the Render web service and the Vercel project myself. I chose the settings (free plans, Ohio region next to the database, root directories) and entered the environment variables and demo passwords.
+- I first put both apps in one repository, then split them into `wms-django` and `wms-ui` when I saw the submission needs each app at its repository root.
+- I signed in to the hosted site with the demo accounts after deployment. I signed it with all the three demo accounts and checked if the rules set were working or not.
