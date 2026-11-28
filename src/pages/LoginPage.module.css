@@ -1,0 +1,148 @@
+/* Split layout: dark floor panel with the animated warehouse, sign-in form beside it.
+   Stacks on narrow screens with a shorter illustration on top. */
+.root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  background: var(--mantine-color-body);
+}
+
+.floor {
+  position: relative;
+  background:
+    radial-gradient(circle at 50% 55%, rgba(242, 183, 5, 0.06), transparent 60%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 32px 32px,
+    #15191b;
+  color: #e4e8ea;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 24px;
+  padding: 40px 48px 36px;
+  overflow: hidden;
+}
+
+/* Safety tape along the top edge, like the marking around a transfer zone. */
+.floor::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 8px;
+  background: repeating-linear-gradient(-45deg, #f2b705 0 14px, #1d2326 14px 28px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.brand small {
+  font: 500 11px var(--mantine-font-family-monospace);
+  letter-spacing: 0.08em;
+  color: #97a2a8;
+  margin-left: 4px;
+}
+
+.mark {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  background: #f2b705;
+  color: #1d2326;
+}
+
+.scene {
+  display: grid;
+  align-content: center;
+  gap: 18px;
+  min-height: 0;
+}
+
+.headline {
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0;
+  max-width: 22ch;
+  text-wrap: balance;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  border-top: 1px solid #30383d;
+  padding-top: 18px;
+}
+
+.facts b {
+  display: block;
+  font: 600 22px var(--mantine-font-family-monospace);
+  color: #fff;
+}
+
+.facts span {
+  font-size: 12px;
+  color: #97a2a8;
+}
+
+.formSide {
+  display: grid;
+  place-items: center;
+  padding: 48px 24px;
+}
+
+.card {
+  width: 100%;
+  max-width: 440px;
+}
+
+.roles {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.roles li {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--mantine-color-dimmed);
+}
+
+.roles b {
+  font: 600 11px var(--mantine-font-family-monospace);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mantine-color-text);
+  padding-top: 2px;
+}
+
+@media (max-width: 62em) {
+  .root {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .floor {
+    padding: 28px 20px 20px;
+    gap: 14px;
+  }
+  .headline {
+    font-size: 20px;
+  }
+  .facts {
+    display: none;
+  }
+  .formSide {
+    padding: 28px 16px 40px;
+    place-items: start center;
+  }
+}

@@ -1,0 +1,150 @@
+.figure {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+}
+
+.svg {
+  width: 100%;
+  max-width: 620px;
+  max-height: min(52vh, 440px);
+  height: auto;
+  overflow: visible;
+}
+
+.slabTop {
+  fill: #262d31;
+  stroke: #353e43;
+  stroke-width: 1;
+}
+.slabSide {
+  fill: #101315;
+}
+.slabSideLight {
+  fill: #1a1f22;
+}
+
+.tile {
+  stroke-width: 1.2;
+  transition: fill 400ms ease, stroke 400ms ease;
+}
+.tile[data-state="free"] {
+  fill: #1c3324;
+  stroke: #4cb36e;
+}
+.tile[data-state="occupied"] {
+  fill: #3b1f1c;
+  stroke: #e2574b;
+}
+.tile[data-state="transfer"] {
+  stroke: #f2b705;
+}
+
+.code {
+  font: 600 9px "IBM Plex Mono", ui-monospace, monospace;
+  text-anchor: middle;
+  fill: #4cb36e;
+  opacity: 0.85;
+}
+.code[data-state="occupied"] {
+  fill: #e2574b;
+}
+.code[data-state="transfer"] {
+  fill: #1d2326;
+  paint-order: stroke;
+  stroke: #f2b705;
+  stroke-width: 3px;
+}
+
+.axis {
+  font: 600 11px "IBM Plex Mono", ui-monospace, monospace;
+  fill: #6b767c;
+  text-anchor: middle;
+}
+
+.wood {
+  fill: #b48e57;
+}
+.woodDark {
+  fill: #8a6a3e;
+}
+.carton {
+  fill: #d8a35a;
+}
+.cartonDark {
+  fill: #a97a3a;
+}
+.cartonTop {
+  fill: #e9bd7c;
+}
+
+.drop {
+  animation: drop 380ms ease-out;
+}
+@keyframes drop {
+  from {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+}
+
+.shuttle {
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+}
+.shuttleTop {
+  fill: #f8c823;
+}
+.shuttleSide {
+  fill: #d9a300;
+}
+.shuttleDark {
+  fill: #8c6900;
+}
+.deck {
+  fill: #2b3236;
+}
+
+.truck {
+  fill: #c9cfd3;
+}
+.truckDark {
+  fill: #8d979d;
+}
+.truckTop {
+  fill: #e4e8ea;
+}
+.cab {
+  fill: #e07b1f;
+}
+.cabDark {
+  fill: #a8560f;
+}
+.cabTop {
+  fill: #f0a05a;
+}
+
+.caption {
+  font: 500 12px "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: 0.04em;
+  color: #c9cfd3;
+  background: #1d2326;
+  border: 1px solid #30383d;
+  border-left: 3px solid #f2b705;
+  padding: 6px 10px;
+  border-radius: 2px;
+  min-width: 260px;
+  text-align: center;
+  white-space: pre;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shuttle,
+  .tile {
+    transition: none;
+  }
+  .drop {
+    animation: none;
+  }
+}

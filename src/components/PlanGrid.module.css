@@ -1,0 +1,72 @@
+.grid {
+  display: grid;
+  gap: 4px;
+  max-width: 420px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 18px repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.axis {
+  display: grid;
+  place-items: center;
+  font: 500 11px var(--mantine-font-family-monospace);
+  color: var(--mantine-color-dimmed);
+}
+
+.cell {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1px;
+  font-family: var(--mantine-font-family-monospace);
+  transition: outline-color 120ms;
+}
+
+.code {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.state {
+  font-size: 9px;
+  letter-spacing: 0.05em;
+}
+
+.cell[data-state="free"] {
+  background: light-dark(#d9efe0, #1c3324);
+  border-color: light-dark(#2f8f4e, #4cb36e);
+  color: light-dark(#2f8f4e, #4cb36e);
+}
+
+.cell[data-state="occupied"] {
+  background: light-dark(#c8372d, #b8392f);
+  color: #fff;
+}
+
+.cell[data-state="transfer"] {
+  background: repeating-linear-gradient(45deg, #f2b705 0 6px, #1d2326 6px 12px);
+  color: #1d2326;
+}
+
+.cell[data-state="transfer"] .code,
+.cell[data-state="transfer"] .state {
+  background: #f2b705;
+  padding: 0 3px;
+}
+
+.cell[aria-pressed="true"] {
+  outline: 2px solid #1f5fbf;
+  outline-offset: 2px;
+}
+
+.cell:focus-visible {
+  outline: 2px solid #1f5fbf;
+  outline-offset: 2px;
+}
